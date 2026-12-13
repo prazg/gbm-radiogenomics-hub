@@ -7,7 +7,7 @@
 
 **Standalone WHO CNS5 Multi-Omic & 3D Neuroimaging Interactive Reference Workstation, Multi-Cohort Harmonizer, Open Benchmark Leaderboard, Spatial Heterogeneity/Dosiomics Explorer, Explainability Sandbox, and Living Observatory.**
 
-Built with **100% pure standard ES Modules (`.mjs`)** and **zero runtime npm or external CDN dependencies** so the entire workstation runs offline, inside air-gapped hospital/research networks, and seamlessly on **GitHub Pages** (`https://prazg.github.io/gbm-radiogenomics-hub/`).
+Built with **100% pure standard ES Modules (`.mjs`)** and **zero runtime npm or external CDN dependencies** so the entire workstation runs offline, inside air-gapped hospital/research networks.
 
 ---
 
@@ -94,20 +94,6 @@ gbm-radiogenomics-hub/
 │       ├── styles.css               # Dark-slate PACS neuroimaging theme (zero external CDNs)
 │       └── app.mjs                  # Interactive 3-plane canvas & analytics controller
 └── tests/                           # Node.js built-in test suites (node --test)
-```
-
----
-
-## Deploying on GitHub Pages
-
-The application uses strictly relative asset, module, and data URLs (`./styles.css`, `./app.mjs`, `./core/*.mjs`, `./data/*.json`) plus `.nojekyll`, so it works out-of-the-box at both custom root domains and project subpaths (`https://<username>.github.io/<repo-name>/`).
-
-1. Push this repository to GitHub with `main` as the default branch.
-2. Open **Settings → Pages** in your GitHub repository.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Push to `main` (or trigger **Deploy GBM Radiogenomics Hub to GitHub Pages** manually from the **Actions** tab).
-5. GitHub Actions will generate exemplar `.nii.gz` volumes, run `npm run validate` and `npm test`, bundle `./dist` via `scripts/build-site.mjs`, and publish your live interactive workstation!
-
 ---
 
 ## Related Neuro-Oncology & Radiogenomics Ecosystem (`prazg.github.io`)
