@@ -1,5 +1,7 @@
 # GBM Radiogenomics Hub
 
+**Live Interactive Workstation:** https://prazg.github.io/gbm-radiogenomics-hub/ • **Repository:** https://github.com/prazg/gbm-radiogenomics-hub
+
 **Standalone WHO CNS5 Multi-Omic & 3D Neuroimaging Interactive Reference Workstation, Multi-Cohort Harmonizer, Open Benchmark Leaderboard, Spatial Heterogeneity/Dosiomics Explorer, Explainability Sandbox, and Living Observatory.**
 
 Built with **100% pure standard ES Modules (`.mjs`)** and **zero runtime npm or external CDN dependencies** so the entire workstation runs offline, inside air-gapped hospital/research networks, and seamlessly on **GitHub Pages** (`https://<username>.github.io/<repo-name>/`).

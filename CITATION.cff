@@ -5,8 +5,10 @@ type: software
 authors:
   - name: "GBM Radiogenomics Hub Contributors"
 version: 1.0.0
-date-released: "2026-12-12"
+date-released: "2026-12-13"
 license: MIT
+repository-code: "https://github.com/prazg/gbm-radiogenomics-hub"
+url: "https://prazg.github.io/gbm-radiogenomics-hub/"
 keywords:
   - glioblastoma
   - radiogenomics
