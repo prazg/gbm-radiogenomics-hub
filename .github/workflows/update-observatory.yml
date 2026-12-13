@@ -1,0 +1,47 @@
+name: Weekly Living Observatory Update (Literature & ClinicalTrials.gov)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-observatory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Query latest GBM radiogenomics publications and clinical trials
+        run: node scripts/update-observatory.mjs --live
+
+      - name: Validate updated observatory dataset
+        run: npm run validate
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Open automated Pull Request if new records were indexed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(observatory): weekly GBM radiogenomics literature & trial sync"
+          branch: automated/observatory-weekly-sync
+          delete-branch: true
+          title: "chore(observatory): Weekly Living Literature & Clinical Trial Sync"
+          body: |
+            ## Automated Living Observatory Sync
+            - Queried Europe PMC / PubMed and ClinicalTrials.gov API v2 for newly indexed **Glioblastoma Radiogenomics** studies.
+            - Passed `npm run validate` and `npm test` schema & data-hygiene checks.
+            - Ready for maintainer clinical/methodology review before merging to `main` and deploying to GitHub Pages.
+          labels: |
+            observatory
+            automated-pr

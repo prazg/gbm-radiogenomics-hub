@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBM Radiogenomics Hub — WHO CNS5 Multi-Omic &amp; 3D Neuroimaging Workstation</title>
+  <meta
+    name="description"
+    content="Open-source Glioblastoma Radiogenomics Interactive 3-Plane NIfTI Workstation, 6-Stage Clinical Pathway Navigator, Multi-Cohort Harmonizer, Benchmark Leaderboard, Spatial Heterogeneity &amp; Dosiomics Explorer, Preprocessing/SHAP Sandbox, and Living Observatory."
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#visual-hub">Skip to 3D Neuroimaging Workstation</a>
+
+  <!-- Top Clinical Workstation Header & Global Audience Role Switcher -->
+  <header class="site-header">
+    <div class="container header-top">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.6" opacity="0.35" />
+            <ellipse cx="18" cy="18" rx="12" ry="14" stroke="#38bdf8" stroke-width="1.7" />
+            <circle cx="22" cy="16" r="5.5" fill="rgba(255,193,7,0.22)" stroke="#fbbf24" stroke-width="1.6" />
+            <circle cx="22" cy="16" r="2.3" fill="#dc3545" />
+            <line x1="18" y1="2" x2="18" y2="34" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.6" />
+            <line x1="2" y1="18" x2="34" y2="18" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.6" />
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow-row">
+            <span class="pill pill-accent">WHO CNS5 Integrated</span>
+            <span class="pill pill-subtle">Client-Side NIfTI-1 Engine &bull; Zero External Dependencies</span>
+          </div>
+          <h1 class="site-title">GBM Radiogenomics Hub</h1>
+          <p class="site-subtitle">
+            Interactive Neuro-Oncology Visual Reference, Multi-Cohort Harmonizer, Reproducible Benchmark Leaderboard &amp; Living Observatory
+          </p>
+        </div>
+      </div>
+
+      <div class="audience-switcher-wrap" role="region" aria-label="Global Audience Role Switcher">
+        <span class="switcher-label">Tailor Workstation View by Role:</span>
+        <div class="audience-switcher" id="audience-switcher" role="toolbar" aria-label="Select Audience Role">
+          <button type="button" class="audience-btn is-active" data-audience="all" aria-pressed="true">
+            All Roles
+          </button>
+          <button type="button" class="audience-btn" data-audience="researchers" aria-pressed="false">
+            <span class="role-dot dot-researchers"></span>DL Researchers
+          </button>
+          <button type="button" class="audience-btn" data-audience="clinicians" aria-pressed="false">
+            <span class="role-dot dot-clinicians"></span>Clinicians &amp; Neuro-Oncologists
+          </button>
+          <button type="button" class="audience-btn" data-audience="radiologists" aria-pressed="false">
+            <span class="role-dot dot-radiologists"></span>Neuroradiologists
+          </button>
+          <button type="button" class="audience-btn" data-audience="community" aria-pressed="false">
+            <span class="role-dot dot-community"></span>Community
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Semantic Navigation across all 7 Modules -->
+    <nav class="module-nav" aria-label="Primary Workstation Modules">
+      <div class="container module-nav-inner" id="module-nav-links">
+        <a href="#visual-hub" class="nav-link is-active" data-module="visual-hub">
+          <span class="nav-num">01</span>3D MRI &amp; Visual Hub
+        </a>
+        <a href="#pathway" class="nav-link" data-module="pathway">
+          <span class="nav-num">02</span>6-Stage Pathway
+        </a>
+        <a href="#cohorts" class="nav-link" data-module="cohorts">
+          <span class="nav-num">03</span>Cohort Harmonizer
+        </a>
+        <a href="#benchmarks" class="nav-link" data-module="benchmarks">
+          <span class="nav-num">04</span>Benchmark Leaderboard
+        </a>
+        <a href="#spatial" class="nav-link" data-module="spatial">
+          <span class="nav-num">05</span>Spatial &amp; Dosiomics
+        </a>
+        <a href="#sandbox" class="nav-link" data-module="sandbox">
+          <span class="nav-num">06</span>Sensitivity &amp; SHAP
+        </a>
+        <a href="#observatory" class="nav-link" data-module="observatory">
+          <span class="nav-num">07</span>Living Observatory
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Tailored Quick-Start Audience Banner -->
+    <section class="audience-banner panel" id="audience-banner" aria-live="polite">
+      <div class="audience-banner-main">
+        <div class="audience-banner-header">
+          <span class="badge badge-role" id="audience-banner-badge">Multidisciplinary View</span>
+          <h2 id="audience-banner-title">Unified Glioblastoma Radiogenomics Workstation</h2>
+        </div>
+        <p class="audience-tagline" id="audience-banner-tagline">
+          Bridging multiparametric MRI phenotypes, spatial intratumoral transcriptomics, radiotherapy dosiomics, and leakage-free deep learning validation across the WHO CNS5 glioblastoma care continuum.
+        </p>
+        <div class="audience-primary-jumps" id="audience-primary-jumps"></div>
+      </div>
+      <div class="audience-takeaways">
+        <h3 class="takeaways-heading">Role Key Takeaways</h3>
+        <ul id="audience-takeaways-list" class="takeaways-list">
+          <li>Select a specialized role above to highlight primary modules, filter visual signs &amp; literature, and surface role-specific guidance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="app-status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- =================================================================== -->
+    <!-- 1. INTERACTIVE VISUAL REFERENCE HUB & 3-PLANE NIFTI WORKSTATION     -->
+    <!-- =================================================================== -->
+    <section id="visual-hub" class="module-section panel" aria-labelledby="heading-visual-hub">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 01 &bull; Neuroradiology &amp; Multi-Omic Correlates</div>
+          <h2 id="heading-visual-hub">Interactive Visual Reference Hub &amp; 3-Plane NIfTI Workstation</h2>
+          <p class="section-desc">
+            Inspect synchronized Axial, Coronal, and Sagittal multiparametric MRI volumes (<code>.nii</code> / <code>.nii.gz</code>) with tumor habitat segmentation, radiotherapy isodose contours, stereotactic biopsy targets, or drop your own local NIfTI scan.
+          </p>
+        </div>
+        <div class="section-audience-tags">
+          <span class="role-tag role-radiologists">Neuroradiologists</span>
+          <span class="role-tag role-clinicians">Clinicians</span>
+          <span class="role-tag role-researchers">DL Researchers</span>
+        </div>
+      </div>
+
+      <!-- Case Selector + Local File Dropzone Row -->
+      <div class="workstation-top-grid">
+        <div class="case-selector-card subpanel">
+          <div class="field-row">
+            <label for="case-select" class="field-label">WHO CNS5 Exemplar Case Volume</label>
+            <button type="button" id="btn-return-exemplar" class="btn btn-xs btn-ghost" hidden>
+              Return to Exemplar Case
+            </button>
+          </div>
+          <select id="case-select" class="input-select" aria-label="Select Exemplar GBM Case"></select>
+
+          <div id="case-meta-strip" class="case-meta-strip">
+            <div class="who-diagnosis-line">
+              <span class="meta-key">WHO CNS5 Diagnosis:</span>
+              <strong id="case-who-diagnosis">Loading exemplar manifest...</strong>
+            </div>
+            <div id="case-biomarkers" class="biomarker-chip-row" aria-label="Molecular Biomarker Profile"></div>
+            <p id="case-clinical-pearl" class="clinical-pearl"></p>
+          </div>
+        </div>
+
+        <div
+          id="nifti-dropzone"
+          class="nifti-dropzone subpanel"
+          tabindex="0"
+          role="region"
+          aria-label="Upload or Drag-and-Drop Local NIfTI Volume"
+        >
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="dropzone-copy">
+            <strong>Load Local <code>.nii</code> or <code>.nii.gz</code> Volume</strong>
+            <p>100% browser-local parsing via NIfTI-1 + <code>DecompressionStream</code> (zero PHI upload).</p>
+            <label for="nifti-file-input" class="btn btn-sm btn-secondary">
+              Choose NIfTI File
+            </label>
+            <input
+              type="file"
+              id="nifti-file-input"
+              class="sr-only"
+              accept=".nii,.nii.gz,application/gzip"
+            />
+            <span id="custom-nifti-status" class="custom-file-status"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workstation Controls Toolbar -->
+      <div class="workstation-toolbar subpanel">
+        <div class="toolbar-group">
+          <span class="toolbar-label">MRI Sequence</span>
+          <div class="segmented-control" id="sequence-switcher" role="group" aria-label="MRI Sequence Switcher">
+            <button type="button" class="seg-btn is-active" data-seq="t1c">T1c</button>
+            <button type="button" class="seg-btn" data-seq="flair">FLAIR</button>
+            <button type="button" class="seg-btn" data-seq="t2">T2</button>
+            <button type="button" class="seg-btn" data-seq="rcbv">rCBV</button>
+            <button type="button" class="seg-btn" data-seq="adc">ADC</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="colormap-select" class="toolbar-label">Colormap</label>
+          <select id="colormap-select" class="input-select input-select-sm">
+            <option value="auto">Auto (Modality Default)</option>
+            <option value="grayscale">Grayscale</option>
+            <option value="hot">Hot (rCBV Perfusion)</option>
+            <option value="cool">Cool (ADC Diffusion)</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group toolbar-overlays">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="toggle-seg" checked />
+            <span>Habitat Segmentation</span>
+          </label>
+          <div class="inline-slider" title="Habitat Segmentation Overlay Opacity">
+            <label for="seg-opacity" class="sr-only">Habitat Opacity</label>
+            <span class="mini-label">Opacity</span>
+            <input type="range" id="seg-opacity" min="0.05" max="0.95" step="0.05" value="0.42" />
+            <span id="seg-opacity-val" class="mono-val">42%</span>
+          </div>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="toggle-isodose" />
+            <span>RT Isodose (60 / 46 Gy)</span>
+          </label>
+        </div>
+
+        <div class="toolbar-group toolbar-wl">
+          <div class="inline-slider">
+            <label for="window-center" class="mini-label">Level (WC)</label>
+            <input type="range" id="window-center" min="0" max="100" step="0.5" value="50" />
+            <span id="window-center-val" class="mono-val">50</span>
+          </div>
+          <div class="inline-slider">
+            <label for="window-width" class="mini-label">Window (WW)</label>
+            <input type="range" id="window-width" min="1" max="200" step="0.5" value="100" />
+            <span id="window-width-val" class="mono-val">100</span>
+          </div>
+          <button type="button" id="btn-reset-wl" class="btn btn-xs btn-ghost">Auto W/L</button>
+        </div>
+      </div>
+
+      <!-- Biopsy Targets & Habitat Color Legend Bar -->
+      <div class="workstation-subbar">
+        <div class="biopsy-bar">
+          <span class="mini-heading">Stereotactic Biopsy Targets:</span>
+          <div id="biopsy-targets" class="biopsy-btn-row"></div>
+        </div>
+        <div class="overlay-legend" aria-label="Segmentation and Isodose Color Legend">
+          <span class="legend-item"><i class="swatch swatch-necrosis"></i>1: Necrotic Core</span>
+          <span class="legend-item"><i class="swatch swatch-enhancing"></i>2: Enhancing Rim</span>
+          <span class="legend-item"><i class="swatch swatch-edema"></i>3: Infiltrative FLAIR</span>
+          <span class="legend-item"><i class="swatch swatch-iso60"></i>60 Gy Boost</span>
+          <span class="legend-item"><i class="swatch swatch-iso46"></i>46 Gy CTV</span>
+        </div>
+      </div>
+
+      <!-- 3 Synchronized Orthogonal Canvas Viewports -->
+      <div class="viewport-grid">
+        <!-- Axial Plane (Z) -->
+        <div class="viewport-card">
+          <div class="viewport-header">
+            <span class="plane-badge plane-axial">AXIAL (X&ndash;Y)</span>
+            <span class="slice-coord mono-val" id="label-slice-z">Z = 0</span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-axial" data-plane="axial" width="320" height="320" aria-label="Axial MRI Viewport"></canvas>
+            <span class="orient-tag orient-top">A</span>
+            <span class="orient-tag orient-bottom">P</span>
+            <span class="orient-tag orient-left">R</span>
+            <span class="orient-tag orient-right">L</span>
+          </div>
+          <div class="viewport-footer">
+            <label for="slider-z" class="mini-label">Z Slice</label>
+            <input type="range" id="slider-z" min="0" max="39" value="20" />
+          </div>
+        </div>
+
+        <!-- Coronal Plane (Y) -->
+        <div class="viewport-card">
+          <div class="viewport-header">
+            <span class="plane-badge plane-coronal">CORONAL (X&ndash;Z)</span>
+            <span class="slice-coord mono-val" id="label-slice-y">Y = 0</span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-coronal" data-plane="coronal" width="320" height="320" aria-label="Coronal MRI Viewport"></canvas>
+            <span class="orient-tag orient-top">S</span>
+            <span class="orient-tag orient-bottom">I</span>
+            <span class="orient-tag orient-left">R</span>
+            <span class="orient-tag orient-right">L</span>
+          </div>
+          <div class="viewport-footer">
+            <label for="slider-y" class="mini-label">Y Slice</label>
+            <input type="range" id="slider-y" min="0" max="55" value="28" />
+          </div>
+        </div>
+
+        <!-- Sagittal Plane (X) -->
+        <div class="viewport-card">
+          <div class="viewport-header">
+            <span class="plane-badge plane-sagittal">SAGITTAL (Y&ndash;Z)</span>
+            <span class="slice-coord mono-val" id="label-slice-x">X = 0</span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-sagittal" data-plane="sagittal" width="320" height="320" aria-label="Sagittal MRI Viewport"></canvas>
+            <span class="orient-tag orient-top">S</span>
+            <span class="orient-tag orient-bottom">I</span>
+            <span class="orient-tag orient-left">A</span>
+            <span class="orient-tag orient-right">P</span>
+          </div>
+          <div class="viewport-footer">
+            <label for="slider-x" class="mini-label">X Slice</label>
+            <input type="range" id="slider-x" min="0" max="47" value="24" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Voxel & Habitat Readout Strip -->
+      <div class="voxel-readout-bar subpanel" id="voxel-readout" aria-live="polite">
+        <div class="readout-cell">
+          <span class="readout-label">Crosshair Voxel</span>
+          <strong class="mono-val" id="readout-coords">(0, 0, 0)</strong>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Volume Grid / Spacing</span>
+          <strong class="mono-val" id="readout-dims">&mdash;</strong>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Voxel Intensity</span>
+          <strong class="mono-val" id="readout-intensity">&mdash;</strong>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Tumor Habitat Compartment</span>
+          <strong id="readout-habitat">&mdash;</strong>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Planned RT Dose</span>
+          <strong class="mono-val" id="readout-dose">&mdash;</strong>
+        </div>
+      </div>
+
+      <!-- Visual Phenotype Reference Cards -->
+      <div class="subsection-block">
+        <div class="subsection-header">
+          <div>
+            <h3>Radiogenomic Visual Phenotype Reference Atlas</h3>
+            <p class="muted-text">
+              Validated neuroradiological imaging signs, sensitivity/specificity caveats, and linked 3D exemplar presets.
+            </p>
+          </div>
+          <span class="count-pill" id="visual-ref-count">0 signs</span>
+        </div>
+        <div id="visual-reference-grid" class="cards-grid cards-grid-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. 6-STAGE PATIENT-PATHWAY NAVIGATOR                                -->
+    <!-- =================================================================== -->
+    <section id="pathway" class="module-section panel" aria-labelledby="heading-pathway">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 02 &bull; Clinical Care Continuum</div>
+          <h2 id="heading-pathway">6-Stage Glioblastoma Patient-Pathway Navigator</h2>
+          <p class="section-desc">
+            Step across pre-operative differential diagnosis, biopsy targeting, WHO CNS5 molecular stratification, radiotherapy planning, pseudoprogression surveillance, and longitudinal GLASS recurrence profiling.
+          </p>
+        </div>
+        <div class="pathway-step-btns">
+          <button type="button" id="btn-prev-stage" class="btn btn-sm btn-ghost">&larr; Previous Stage</button>
+          <button type="button" id="btn-next-stage" class="btn btn-sm btn-ghost">Next Stage &rarr;</button>
+        </div>
+      </div>
+
+      <div id="pathway-stepper" class="pathway-stepper" role="tablist" aria-label="6-Stage Clinical Pathway"></div>
+      <div id="pathway-detail" class="pathway-detail subpanel" aria-live="polite"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. MULTI-COHORT METADATA HARMONIZER & COHORT BUILDER                -->
+    <!-- =================================================================== -->
+    <section id="cohorts" class="module-section panel" aria-labelledby="heading-cohorts">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 03 &bull; TCIA / GDC / CPTAC / Ivy-GAP / GLASS</div>
+          <h2 id="heading-cohorts">Multi-Cohort Metadata Harmonizer &amp; Cohort Builder</h2>
+          <p class="section-desc">
+            Filter public GBM radiogenomic collections by required multiparametric MRI sequences, molecular omics assays, RT-DOSE availability, and longitudinal follow-up, then export ready-to-run manifests and Python TCIA/GDC fetchers.
+          </p>
+        </div>
+        <div class="export-btn-row">
+          <button type="button" id="btn-export-json" class="btn btn-sm btn-primary">Download JSON Manifest</button>
+          <button type="button" id="btn-export-csv" class="btn btn-sm btn-secondary">Download CSV</button>
+          <button type="button" id="btn-export-py" class="btn btn-sm btn-secondary">Download Python TCIA/GDC Fetcher</button>
+        </div>
+      </div>
+
+      <div class="cohort-filters-grid subpanel">
+        <div>
+          <span class="filter-group-title">Required MRI Sequences</span>
+          <div id="cohort-mri-checkboxes" class="check-chip-wrap"></div>
+        </div>
+        <div>
+          <span class="filter-group-title">Required Molecular &amp; Omics Assays</span>
+          <div id="cohort-omics-checkboxes" class="check-chip-wrap"></div>
+        </div>
+        <div>
+          <span class="filter-group-title">Special Data Modalities &amp; Study Design</span>
+          <div class="check-chip-wrap">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="cohort-longitudinal" />
+              <span>Longitudinal Timepoints</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="cohort-rtdose" />
+              <span>DICOM RT-DOSE</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="cohort-wsi" />
+              <span>Histopathology WSI</span>
+            </label>
+            <button type="button" id="btn-reset-cohorts" class="btn btn-xs btn-ghost">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="cohort-kpis">
+        <div class="kpi-card">
+          <span class="kpi-label">Matched Public Cohorts</span>
+          <strong class="kpi-value" id="kpi-cohort-count">0</strong>
+          <span class="kpi-sub" id="kpi-cohort-total">of 0 collections</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Harmonized Subject Pool</span>
+          <strong class="kpi-value" id="kpi-cohort-subjects">0</strong>
+          <span class="kpi-sub">patients matching criteria</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Modality Coverage Highlight</span>
+          <strong class="kpi-value kpi-value-sm" id="kpi-cohort-coverage">&mdash;</strong>
+          <span class="kpi-sub">across matched repositories</span>
+        </div>
+      </div>
+
+      <div class="table-scroll subpanel">
+        <table class="data-table" aria-label="Matched Public GBM Radiogenomic Cohorts">
+          <thead>
+            <tr>
+              <th>Cohort</th>
+              <th>Repository &amp; ID</th>
+              <th>Subjects</th>
+              <th>MRI Sequences</th>
+              <th>Omics &amp; Pathology</th>
+              <th>Design / Flags</th>
+              <th>Access &amp; Link</th>
+            </tr>
+          </thead>
+          <tbody id="cohorts-table-body"></tbody>
+        </table>
+      </div>
+
+      <details class="script-preview-drawer subpanel">
+        <summary>Preview Generated Python TCIA / GDC Harmonization Script</summary>
+        <pre id="cohort-python-preview" class="code-block"></pre>
+      </details>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. OPEN BENCHMARK & LIVING LEADERBOARD                              -->
+    <!-- =================================================================== -->
+    <section id="benchmarks" class="module-section panel" aria-labelledby="heading-benchmarks">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 04 &bull; Reproducible Evaluation &amp; Generalization Gap Audit</div>
+          <h2 id="heading-benchmarks">Open Benchmark &amp; Living Leaderboard</h2>
+          <p class="section-desc">
+            Compare internal cross-validation claims against true multi-center external test performance, calibration error (ECE), and patient-level data-leakage verification across canonical GBM tasks.
+          </p>
+        </div>
+        <div>
+          <button type="button" id="btn-open-benchmark-modal" class="btn btn-sm btn-primary">
+            + Generate Benchmark PR JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-bar subpanel">
+        <div class="control-field">
+          <label for="benchmark-task" class="mini-label">Radiogenomic Task</label>
+          <select id="benchmark-task" class="input-select">
+            <option value="all">All Radiogenomic Tasks</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="benchmark-sort" class="mini-label">Rank Models By</label>
+          <select id="benchmark-sort" class="input-select">
+            <option value="externalScore">Highest External Test Score</option>
+            <option value="generalizationGap">Smallest Generalization Gap (&Delta; Int &minus; Ext)</option>
+            <option value="calibrationEce">Best Calibration (Lowest ECE)</option>
+          </select>
+        </div>
+        <label class="checkbox-pill">
+          <input type="checkbox" id="benchmark-leakage-free" />
+          <span>Leakage-Free Verified Only</span>
+        </label>
+        <label class="checkbox-pill">
+          <input type="checkbox" id="benchmark-external-only" />
+          <span>External Test Cohort Required</span>
+        </label>
+      </div>
+
+      <div id="benchmarks-list" class="benchmark-stack"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SPATIAL INTRATUMORAL HETEROGENEITY & DOSIOMICS EXPLORER          -->
+    <!-- =================================================================== -->
+    <section id="spatial" class="module-section panel" aria-labelledby="heading-spatial">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 05 &bull; Ivy-GAP Niche Transcriptomics &amp; Radiotherapy BED10</div>
+          <h2 id="heading-spatial">Spatial Intratumoral Heterogeneity &amp; Dosiomics Explorer</h2>
+          <p class="section-desc">
+            Explore concentric GBM habitats from necrotic core to infiltrative FLAIR leading edge, simulate simultaneous integrated boost (SIB) radiotherapy prescriptions, and inspect pathway Z-scores &amp; stereotactic biopsy guidance.
+          </p>
+        </div>
+        <div class="section-audience-tags">
+          <span class="role-tag role-clinicians">Radiation &amp; Neuro-Oncology</span>
+          <span class="role-tag role-radiologists">Stereotactic Biopsy</span>
+          <span class="role-tag role-researchers">Spatial Omics</span>
+        </div>
+      </div>
+
+      <div class="spatial-layout">
+        <!-- Left Column: Concentric Schematic + Zone Selector + Dose Sliders -->
+        <div class="spatial-controls subpanel">
+          <h3 class="subpanel-title">GBM Habitat Zone &amp; RT Prescription</h3>
+          <div class="spatial-svg-wrap" aria-label="Concentric GBM Spatial Habitat Diagram">
+            <svg id="spatial-concentric-svg" viewBox="0 0 260 220" width="260" height="220">
+              <ellipse class="zone-ring" data-zone="leading-edge" cx="130" cy="110" rx="120" ry="98" />
+              <ellipse class="zone-ring" data-zone="infiltrating-flair" cx="130" cy="110" rx="98" ry="80" />
+              <ellipse class="zone-ring" data-zone="cellular-tumor" cx="130" cy="110" rx="76" ry="62" />
+              <ellipse class="zone-ring" data-zone="enhancing-rim" cx="130" cy="110" rx="56" ry="45" />
+              <ellipse class="zone-ring" data-zone="hypoxic-rim" cx="130" cy="110" rx="38" ry="30" />
+              <ellipse class="zone-ring" data-zone="necrotic-core" cx="130" cy="110" rx="21" ry="16" />
+            </svg>
+          </div>
+
+          <div id="spatial-zone-selector" class="zone-btn-grid" role="listbox" aria-label="Select Spatial Tumor Zone"></div>
+
+          <div class="dose-sliders-block">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slider-boost-gy">GTV / Enhancing Boost Dose</label>
+                <strong class="mono-val" id="val-boost-gy">60 Gy</strong>
+              </div>
+              <input type="range" id="slider-boost-gy" min="54" max="72" step="1" value="60" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slider-standard-gy">Peritumoral FLAIR CTV Dose</label>
+                <strong class="mono-val" id="val-standard-gy">46 Gy</strong>
+              </div>
+              <input type="range" id="slider-standard-gy" min="40" max="54" step="1" value="46" />
+            </div>
+            <p class="tiny-note">30 fractions (&alpha;/&beta; = 10 Gy tumor model): <code>BED10 = D &times; (1 + (D / 30) / 10)</code></p>
+          </div>
+        </div>
+
+        <!-- Right Column: Selected Zone Dosiomics Readouts + 6x6 Transcriptomic Pathway Heatmap -->
+        <div class="spatial-results">
+          <div id="spatial-zone-detail" class="subpanel spatial-detail-card"></div>
+
+          <div class="subpanel">
+            <div class="subsection-header">
+              <div>
+                <h3 class="subpanel-title">Transcriptomic Pathway Z-Score Matrix Across Habitats</h3>
+                <p class="tiny-note">Click any row to inspect habitat dosiomics &amp; surgical sampling guidance (&minus;2.0 downregulated to +2.5 enriched).</p>
+              </div>
+              <div class="heatmap-scale-legend">
+                <span>&minus;2.0</span>
+                <i class="heatmap-gradient-bar"></i>
+                <span>+2.5 Z</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="heatmap-table" aria-label="Spatial Habitat Transcriptomic Pathway Z-Score Heatmap">
+                <thead>
+                  <tr>
+                    <th>Spatial Habitat Zone</th>
+                    <th>Hypoxia</th>
+                    <th>Angiogenesis</th>
+                    <th>Mesenchymal</th>
+                    <th>Proliferation</th>
+                    <th>MGMT Repair</th>
+                    <th>Immune</th>
+                    <th>BED10</th>
+                  </tr>
+                </thead>
+                <tbody id="spatial-heatmap-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PREPROCESSING SENSITIVITY & SHAP EXPLAINABILITY SANDBOX          -->
+    <!-- =================================================================== -->
+    <section id="sandbox" class="module-section panel" aria-labelledby="heading-sandbox">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 06 &bull; Radiomic Feature Stability (ICC) &amp; Attribution Audit</div>
+          <h2 id="heading-sandbox">Preprocessing Sensitivity &amp; SHAP Explainability Sandbox</h2>
+          <p class="section-desc">
+            Perturb skull-stripping margin, N4 bias correction, intensity normalization, isotropic voxel spacing, and ROI mask erosion/dilation to observe real-time effects on Intraclass Correlation (ICC), molecular predictions, and SHAP feature attributions.
+          </p>
+        </div>
+        <button type="button" id="btn-reset-sandbox" class="btn btn-sm btn-ghost">
+          Reset Harmonized Reference Pipeline
+        </button>
+      </div>
+
+      <div class="sandbox-layout">
+        <!-- Pipeline Perturbation Controls -->
+        <div class="sandbox-controls subpanel">
+          <h3 class="subpanel-title">Preprocessing Pipeline Parameters</h3>
+
+          <div class="control-field">
+            <label for="sandbox-case" class="mini-label">Subject Case Preset</label>
+            <select id="sandbox-case" class="input-select">
+              <option value="gbm-idhwt-mgmt-meth">Right Temporoparietal GBM (IDH-wt, MGMT-Meth, EGFR-Amp)</option>
+              <option value="gbm-idhwt-mesenchymal-svz">SVZ-Contacting Mesenchymal GBM (IDH-wt, MGMT-Unmeth)</option>
+              <option value="astro-g4-idhmut-mismatch">IDH-Mutant Grade 4 Astrocytoma (T2-FLAIR Mismatch)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="sandbox-norm" class="mini-label">Intensity Normalization</label>
+            <select id="sandbox-norm" class="input-select">
+              <option value="whitestripe">WhiteStripe (NAWM Reference)</option>
+              <option value="zscore">Brain-Mask Z-Score</option>
+              <option value="none">None (Raw Scanner Units)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="sandbox-spacing" class="mini-label">Resampled Voxel Spacing</label>
+            <select id="sandbox-spacing" class="input-select">
+              <option value="1">1 mm&sup3; Isotropic (Harmonized Standard)</option>
+              <option value="2">2 mm&sup3; Intermediate</option>
+              <option value="3">3 mm&sup3; Thick-Slice Clinical</option>
+            </select>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="sandbox-skull">Skull-Strip Margin Delta</label>
+              <strong class="mono-val" id="val-sandbox-skull">0 mm</strong>
+            </div>
+            <input type="range" id="sandbox-skull" min="-4" max="6" step="1" value="0" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="sandbox-mask">Tumor Mask Erosion / Dilation</label>
+              <strong class="mono-val" id="val-sandbox-mask">0.0 mm</strong>
+            </div>
+            <input type="range" id="sandbox-mask" min="-2" max="3" step="0.5" value="0" />
+          </div>
+
+          <div class="sandbox-toggles">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="sandbox-bias" checked />
+              <span>N4 Bias-Field Correction</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="sandbox-perfusion" checked />
+              <span>Include Perfusion (rCBV)</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="sandbox-diffusion" checked />
+              <span>Include Diffusion (ADC)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live ICC Gauge, Biomarker Predictions, Diverging SHAP Chart & Warnings -->
+        <div class="sandbox-outputs">
+          <div class="sandbox-top-metrics">
+            <div class="subpanel icc-gauge-card">
+              <span class="kpi-label">Feature Reproducibility (ICC)</span>
+              <div class="icc-meter-row">
+                <strong class="icc-big-val mono-val" id="sandbox-icc-val">0.92</strong>
+                <span class="badge" id="sandbox-icc-tier">Excellent Stability</span>
+              </div>
+              <div class="progress-track">
+                <div id="sandbox-icc-bar" class="progress-fill fill-emerald" style="width: 92%"></div>
+              </div>
+              <div class="icc-ci-note">
+                95% Prediction CI Width: <strong class="mono-val" id="sandbox-ci-val">&plusmn;0.06</strong>
+              </div>
+            </div>
+
+            <div class="subpanel predictions-card">
+              <h3 class="subpanel-title">Model Biomarker &amp; Clinical State Probabilities</h3>
+              <div id="sandbox-predictions" class="prediction-bars"></div>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subsection-header">
+              <h3 class="subpanel-title">Diverging SHAP Feature Attributions (Log-Odds Impact &amp; Feature ICC)</h3>
+              <span class="tiny-note">&larr; Negative Log-Odds &bull; Positive Log-Odds &rarr;</span>
+            </div>
+            <div id="sandbox-shap" class="shap-chart"></div>
+          </div>
+
+          <div id="sandbox-warnings" class="warnings-stack" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. LIVING LITERATURE & CLINICAL TRIAL OBSERVATORY + COMMUNITY HUB   -->
+    <!-- =================================================================== -->
+    <section id="observatory" class="module-section panel" aria-labelledby="heading-observatory">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Module 07 &bull; Automated Weekly Evidence Index &amp; Open Governance</div>
+          <h2 id="heading-observatory">Living Literature &amp; Clinical Trial Observatory</h2>
+          <p class="section-desc">
+            Search curated glioblastoma radiogenomics publications and active ClinicalTrials.gov studies filtered by clinical stage, WHO CNS5 biomarker, external validation tier, and open-source code availability.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar subpanel">
+        <div class="control-field control-search">
+          <label for="obs-search" class="mini-label">Search Title, DOI, NCT ID, or Summary</label>
+          <input
+            type="search"
+            id="obs-search"
+            class="input-text"
+            placeholder="e.g., MGMT, rCBV, pseudoprogression, NCT..."
+          />
+        </div>
+        <div class="control-field">
+          <label for="obs-stage" class="mini-label">Pathway Stage</label>
+          <select id="obs-stage" class="input-select">
+            <option value="all">All Pathway Stages</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="obs-biomarker" class="mini-label">Biomarker</label>
+          <select id="obs-biomarker" class="input-select">
+            <option value="all">All Biomarkers</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="obs-tier" class="mini-label">Validation Tier</label>
+          <select id="obs-tier" class="input-select">
+            <option value="all">All Validation Tiers</option>
+            <option value="Prospective">Prospective</option>
+            <option value="Multi-Center External">Multi-Center External</option>
+            <option value="Single-Center">Single-Center</option>
+          </select>
+        </div>
+        <label class="checkbox-pill">
+          <input type="checkbox" id="obs-opencode" />
+          <span>Open-Code Only</span>
+        </label>
+      </div>
+
+      <div id="obs-kpis" class="pill-kpi-bar"></div>
+      <div id="obs-grid" class="cards-grid cards-grid-2"></div>
+
+      <!-- Community Contribution & Automated CI Governance Card -->
+      <div class="community-governance subpanel">
+        <div>
+          <span class="section-kicker">Community Hub &bull; Living Open-Science Workflow</span>
+          <h3>Contribute Benchmarks, Cohorts &amp; Trials via Automated GitHub Actions</h3>
+          <p class="muted-text">
+            Every pull request touching <code>data/*.json</code> is automatically schema-checked and unit-tested by <code>validate-pr.yml</code>. Weekly scheduled runs in <code>update-observatory.yml</code> query PubMed / Europe PMC &amp; ClinicalTrials.gov v2 to propose newly indexed GBM radiogenomics studies, and merges to <code>main</code> publish directly to GitHub Pages via <code>deploy-pages.yml</code>.
+          </p>
+        </div>
+        <div class="governance-steps">
+          <div class="gov-step">
+            <strong>1. Generate Validated Entry</strong>
+            <span>Use the <em>Benchmark PR JSON Generator</em> or edit <code>data/observatory.json</code> following <code>schemas/</code>.</span>
+          </div>
+          <div class="gov-step">
+            <strong>2. Automated Leakage &amp; Schema Gate</strong>
+            <span><code>node scripts/validate-repo.mjs</code> enforces patient-level split hygiene &amp; calibration metadata on every PR.</span>
+          </div>
+          <div class="gov-step">
+            <strong>3. Zero-Backend GitHub Pages Deploy</strong>
+            <span>Relative ES modules &amp; compressed NIfTI exemplars deploy as an offline-capable static bundle.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GBM Radiogenomics Hub</strong> &bull; Open-Source Research &amp; Educational Reference (MIT License).
+        <p class="tiny-note">
+          For research and educational decision-support exploration only; not an FDA/CE-cleared diagnostic medical device.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#visual-hub">3D NIfTI Hub</a>
+        <a href="#cohorts">Cohort Harmonizer</a>
+        <a href="#benchmarks">Leaderboard</a>
+        <a href="#observatory">Observatory</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal: Generate Benchmark PR JSON -->
+  <div id="benchmark-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-benchmark-title" hidden>
+    <div class="modal-card panel">
+      <div class="modal-header">
+        <h3 id="modal-benchmark-title">Generate Schema-Compliant Benchmark PR JSON</h3>
+        <button type="button" id="btn-close-benchmark-modal" class="btn btn-xs btn-ghost" aria-label="Close Modal">&times; Close</button>
+      </div>
+      <p class="muted-text">
+        Fill out your model evaluation metrics below to generate a ready-to-submit JSON record for <code>data/benchmarks.json</code> or a GitHub Benchmark Submission Issue.
+      </p>
+      <form id="benchmark-pr-form" class="modal-form-grid">
+        <label class="form-field">
+          <span>Model Name *</span>
+          <input type="text" name="modelName" class="input-text" value="SwinUNETR-MGMT-Fusion" required />
+        </label>
+        <label class="form-field">
+          <span>Task *</span>
+          <select name="task" class="input-select">
+            <option value="MGMT Methylation">MGMT Methylation</option>
+            <option value="EGFR Amplification">EGFR Amplification</option>
+            <option value="Survival Risk (C-index)">Survival Risk (C-index)</option>
+            <option value="Pseudoprogression vs True Progression">Pseudoprogression vs True Progression</option>
+            <option value="Transcriptional Subtype">Transcriptional Subtype</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Architecture *</span>
+          <input type="text" name="architecture" class="input-text" value="3D Swin-Transformer + Clinical Cross-Attention" required />
+        </label>
+        <label class="form-field">
+          <span>Modalities Used (comma-separated) *</span>
+          <input type="text" name="modalitiesUsed" class="input-text" value="T1c, FLAIR, rCBV, ADC" required />
+        </label>
+        <label class="form-field">
+          <span>Training Cohort *</span>
+          <input type="text" name="trainCohort" class="input-text" value="UPenn-GBM + UCSF-PDGM" required />
+        </label>
+        <label class="form-field">
+          <span>External Test Cohort *</span>
+          <input type="text" name="externalTestCohort" class="input-text" value="TCGA-GBM / CPTAC-GBM" required />
+        </label>
+        <label class="form-field">
+          <span>Internal CV Score (0&ndash;1) *</span>
+          <input type="number" name="internalScore" class="input-text" min="0" max="1" step="0.001" value="0.812" required />
+        </label>
+        <label class="form-field">
+          <span>External Test Score (0&ndash;1) *</span>
+          <input type="number" name="externalScore" class="input-text" min="0" max="1" step="0.001" value="0.764" required />
+        </label>
+        <label class="form-field">
+          <span>Metric Name *</span>
+          <input type="text" name="metricName" class="input-text" value="AUROC" required />
+        </label>
+        <label class="form-field">
+          <span>Calibration ECE (0&ndash;1) *</span>
+          <input type="number" name="calibrationEce" class="input-text" min="0" max="1" step="0.001" value="0.058" required />
+        </label>
+        <label class="form-field">
+          <span>Code Repository URL *</span>
+          <input type="url" name="openCodeUrl" class="input-text" value="https://github.com/example/gbm-mgmt-swin" required />
+        </label>
+        <label class="form-field">
+          <span>Publication / Preprint Reference *</span>
+          <input type="text" name="reference" class="input-text" value="Author et al., Neuro-Oncology (2026)" required />
+        </label>
+        <label class="checkbox-pill form-span-2">
+          <input type="checkbox" name="leakageFree" checked />
+          <span>Confirmed patient-level split independence &amp; fit-on-train-only normalization (Leakage-Free)</span>
+        </label>
+      </form>
+      <pre id="benchmark-json-output" class="code-block"></pre>
+      <div class="modal-actions">
+        <button type="button" id="btn-copy-benchmark-json" class="btn btn-sm btn-primary">Copy JSON to Clipboard</button>
+        <button type="button" id="btn-download-benchmark-json" class="btn btn-sm btn-secondary">Download benchmark-entry.json</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

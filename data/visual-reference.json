@@ -1,0 +1,90 @@
+[
+  {
+    "id": "vr-ring-necrosis-ratio",
+    "signName": "Ring Enhancement & Central Necrosis Ratio",
+    "primaryModality": "Post-Contrast 3D T1w (T1c)",
+    "associatedGenomics": "IDH-wildtype Glioblastoma (+chr7/-chr10, TERTp mutation, EGFR amplification)",
+    "sensitivitySpecificityNote": "Sensitivity ~85-90% for CNS WHO Grade 4 glioblastoma in adults >55 yr; moderate specificity (~65-72%) due to overlap with metastasis, abscess, and IDH-mutant Grade 4 astrocytoma.",
+    "clinicalAction": "Expedite neurosurgical resection/biopsy planning, add DSC perfusion + DWI to exclude abscess (central diffusion restriction), and request rapid IDH1/2 + MGMT molecular workup.",
+    "linkedCaseId": "gbm-idhwt-mgmt-meth",
+    "preferredSequence": "t1c",
+    "audiences": ["radiologists", "clinicians", "community"]
+  },
+  {
+    "id": "vr-t2-flair-mismatch",
+    "signName": "T2-FLAIR Mismatch Sign",
+    "primaryModality": "T2w + T2-FLAIR MRI",
+    "associatedGenomics": "IDH1/2-mutant, 1p/19q-non-codeleted Astrocytoma (TP53 / ATRX loss; assess CDKN2A/B for Grade 4)",
+    "sensitivitySpecificityNote": "Specificity 96-100% across multi-center TCGA/NYU cohorts when homogeneous T2 hyperintensity pairs with central FLAIR suppression and a thin hyperintense FLAIR rim; sensitivity ~35-50%.",
+    "clinicalAction": "Report high-confidence pre-operative probability of IDH-mutant astrocytoma; counsel neurosurgery on maximal safe resection benefit (including non-enhancing FLAIR component) and test CDKN2A/B homozygous deletion.",
+    "linkedCaseId": "astro-g4-idhmut-mismatch",
+    "preferredSequence": "flair",
+    "audiences": ["radiologists", "clinicians", "researchers", "community"]
+  },
+  {
+    "id": "vr-2hg-mrs-peak",
+    "signName": "2-HG 2.25 ppm MR Spectroscopy Peak & Homogeneous T2 Mass",
+    "primaryModality": "3T 1H-MRS (PRESS TE 97 ms) + T2w",
+    "associatedGenomics": "Neomorphic IDH1 (R132H) or IDH2 (R172K) mutation producing oncometabolite D-2-hydroxyglutarate (2-HG)",
+    "sensitivitySpecificityNote": "Sensitivity 85-95% and specificity >90% at 3T with optimized echo time (TE ~97 ms) in lesions >3.5 cm³; sensitivity drops in small or hemorrhagic/post-surgical cavities.",
+    "clinicalAction": "Use as non-invasive pharmacodynamic biomarker for eloquent/brainstem lesions or IDH-inhibitor clinical trial monitoring; confirm with tissue IHC/NGS when surgically accessible.",
+    "linkedCaseId": "astro-g4-idhmut-mismatch",
+    "preferredSequence": "t2",
+    "audiences": ["radiologists", "clinicians", "researchers"]
+  },
+  {
+    "id": "vr-rcbv-neoangiogenic-hotspot",
+    "signName": "rCBV Neoangiogenic Hotspot (>1.75–2.0x Normal White Matter)",
+    "primaryModality": "DSC-MRI Leakage-Corrected rCBV",
+    "associatedGenomics": "VEGFA / KDR microvascular proliferation, EGFR amplification, and PTEN loss",
+    "sensitivitySpecificityNote": "Sensitivity ~86% and specificity ~82% for high-grade microvascular proliferation and molecular Grade 4 behavior using preload + Boxerman-Schmainda leakage correction.",
+    "clinicalAction": "Place primary stereotactic biopsy trajectory directly within the maximum rCBV + T1c hotspot to avoid undersampling Grade 4 microvascular proliferation.",
+    "linkedCaseId": "gbm-idhwt-mgmt-meth",
+    "preferredSequence": "rcbv",
+    "audiences": ["radiologists", "clinicians", "researchers"]
+  },
+  {
+    "id": "vr-diffusion-restricted-rim",
+    "signName": "Diffusion-Restricted Cellular Rim (Low ADC < 0.85 × 10⁻³ mm²/s)",
+    "primaryModality": "DWI / Apparent Diffusion Coefficient (ADC)",
+    "associatedGenomics": "High mitotic index (MKI67/TOP2A), CDK4/MDM2 or EGFR amplification, and hypercellular tumor core",
+    "sensitivitySpecificityNote": "10th-percentile ADC < 0.85 × 10⁻³ mm²/s identifies high tumor cellularity (>70% purity) with ~80% specificity after excluding acute blood products on SWI/T1 pre-contrast.",
+    "clinicalAction": "Co-register ADC minimum map into neuronavigation to guarantee adequate DNA/RNA extraction yield for WES and MGMT promoter methylation assays.",
+    "linkedCaseId": "gbm-idhwt-mgmt-meth",
+    "preferredSequence": "adc",
+    "audiences": ["radiologists", "clinicians", "researchers"]
+  },
+  {
+    "id": "vr-svz-contact-ependymal",
+    "signName": "Subventricular Zone (SVZ) Contact & Ependymal Spread",
+    "primaryModality": "3D T1c + FLAIR",
+    "associatedGenomics": "Mesenchymal transcriptional state (CD44, CHI3L1, NF1 loss), stem-like neural niche interaction, higher multifocal/leptomeningeal dissemination risk",
+    "sensitivitySpecificityNote": "Independent prognostic imaging marker across multi-center cohorts (HR ~1.4-1.7 for shorter OS and distant recurrence); moderate specificity (~60-68%) for mesenchymal enrichment.",
+    "clinicalAction": "Inspect entire ventricular ependyma and contralateral corpus callosum for subependymal seeding; tailor RT CTV margins and surveillance focus accordingly.",
+    "linkedCaseId": "gbm-idhwt-mesenchymal-svz",
+    "preferredSequence": "t1c",
+    "audiences": ["radiologists", "clinicians", "researchers"]
+  },
+  {
+    "id": "vr-pseudoprogression-multiparametric",
+    "signName": "Pseudoprogression vs True Progression Multiparametric Signature",
+    "primaryModality": "DSC-MRI rCBV + ADC + Serial T1c",
+    "associatedGenomics": "MGMT promoter methylation (2-3x higher pseudoprogression incidence post-TMZ/RT)",
+    "sensitivitySpecificityNote": "Mean/90th-percentile rCBV < 1.5-1.75x combined with elevated ADC (>1.25 × 10⁻³ mm²/s) distinguishes pseudoprogression from true progression with AUROC ~0.84-0.88 across multi-center studies.",
+    "clinicalAction": "Avoid premature discontinuation of effective adjuvant temozolomide or unnecessary re-operation within 12 weeks post-RT; confirm on 4-8 week follow-up MRI per RANO 2.0.",
+    "linkedCaseId": "gbm-idhwt-mgmt-meth",
+    "preferredSequence": "rcbv",
+    "audiences": ["radiologists", "clinicians", "community"]
+  },
+  {
+    "id": "vr-flair-infiltrative-egfrviii",
+    "signName": "Non-Enhancing FLAIR Infiltrative Penumbra & Peritumoral Perfusion Gradient",
+    "primaryModality": "T2-FLAIR + Peritumoral DSC/ADC Gradient",
+    "associatedGenomics": "EGFRvIII splice variant / OPC-like invasive glioma clones (OLIG2, SOX2, PDGFRA) extending beyond disrupted BBB",
+    "sensitivitySpecificityNote": "Elevated near-enhancing vs far-peritumoral rCBV/ADC heterogeneity predicts infiltrative tumor burden and future recurrence locus with AUROC ~0.76-0.82.",
+    "clinicalAction": "Evaluate feasibility of FLAIR-guided supramarginal resection away from eloquent white-matter tracts and encompass high-risk infiltrative penumbra in 46-60 Gy RT planning.",
+    "linkedCaseId": "gbm-idhwt-mesenchymal-svz",
+    "preferredSequence": "flair",
+    "audiences": ["radiologists", "clinicians", "researchers"]
+  }
+]

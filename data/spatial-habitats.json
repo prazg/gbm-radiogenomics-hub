@@ -1,0 +1,116 @@
+[
+  {
+    "id": "necrotic-core",
+    "name": "Central Necrotic Core",
+    "ivyGapEquivalent": "Necrosis (NE) / Inner Pseudopalisading Border",
+    "mriSignature": "T1c non-enhancing hypointense center, heterogeneous T2/FLAIR signal, elevated ADC in liquefied necrosis (or focal coagulative restriction), rCBV < 0.5x contralateral white matter.",
+    "biopsyGuidance": "AVOID as diagnostic stereotactic target — acellular necrotic debris yields degraded DNA/RNA, false-negative NGS/methylation assays, and non-diagnostic pathology.",
+    "baseDoseGy": 60,
+    "radioresistanceFactor": 1.45,
+    "pathways": {
+      "hypoxia": 2.4,
+      "angiogenesis": 0.6,
+      "mesenchymal": 1.8,
+      "proliferation": -1.6,
+      "mgmtRepair": 0.2,
+      "immuneInfiltration": 1.3
+    },
+    "keyGenes": ["HIF1A", "CA9", "LDHA", "VEGFA", "SPP1", "CD44"],
+    "audiences": ["clinicians", "radiologists", "researchers", "community"]
+  },
+  {
+    "id": "hypoxic-rim",
+    "name": "Perinecrotic Hypoxic & Pseudopalisading Rim",
+    "ivyGapEquivalent": "Pseudopalisading Cells Around Necrosis (PAN)",
+    "mriSignature": "Inner margin of irregular T1c ring enhancement with steep perfusion-diffusion mismatch, patchy low-intermediate ADC, and elevated hypoxia-sensitive BOLD/FMISO signature.",
+    "biopsyGuidance": "High-value research biopsy niche capturing mesenchymal transition and hypoxic glioma stem-like cells, but sample jointly with outer enhancing rim to ensure high viable cellularity.",
+    "baseDoseGy": 60,
+    "radioresistanceFactor": 1.65,
+    "pathways": {
+      "hypoxia": 2.3,
+      "angiogenesis": 1.9,
+      "mesenchymal": 2.1,
+      "proliferation": 0.4,
+      "mgmtRepair": 0.9,
+      "immuneInfiltration": 1.7
+    },
+    "keyGenes": ["EPAS1", "HIF1A", "CA9", "CHI3L1", "SERPINE1", "ADM"],
+    "audiences": ["clinicians", "researchers", "radiologists"]
+  },
+  {
+    "id": "enhancing-rim",
+    "name": "Hypervascular Contrast-Enhancing Rim",
+    "ivyGapEquivalent": "Microvascular Proliferation (MVP) / Hyperplastic Blood Vessels (HBV)",
+    "mriSignature": "Avid thick T1c gadolinium enhancement, DSC-MRI rCBV hotspot > 2.0x normal white matter, and elevated vascular permeability (Ktrans) across disrupted blood-brain barrier.",
+    "biopsyGuidance": "PRIMARY clinical stereotactic biopsy target — maximizes WHO CNS5 Grade 4 diagnostic yield, microvascular proliferation detection, and viable tissue recovery.",
+    "baseDoseGy": 60,
+    "radioresistanceFactor": 1.2,
+    "pathways": {
+      "hypoxia": 1.1,
+      "angiogenesis": 2.4,
+      "mesenchymal": 1.2,
+      "proliferation": 1.8,
+      "mgmtRepair": 0.8,
+      "immuneInfiltration": 1.5
+    },
+    "keyGenes": ["VEGFA", "KDR", "ANGPT2", "PECAM1", "PDGFRB", "ESM1"],
+    "audiences": ["clinicians", "radiologists", "researchers", "community"]
+  },
+  {
+    "id": "cellular-tumor",
+    "name": "High-Density Proliferative Cellular Tumor",
+    "ivyGapEquivalent": "Cellular Tumor (CT)",
+    "mriSignature": "Solid diffusion-restricted tumor compartment (ADC < 0.85 × 10⁻³ mm²/s), moderate-to-strong T1c enhancement, and elevated Choline/NAA ratio (>2.5) on 1H-MRS.",
+    "biopsyGuidance": "OPTIMAL molecular biopsy coordinate (ADC-minimum + rCBV-elevated intersection) yielding >75% tumor cell purity for WES, CNA, and quantitative MGMT promoter methylation.",
+    "baseDoseGy": 60,
+    "radioresistanceFactor": 1.15,
+    "pathways": {
+      "hypoxia": 0.3,
+      "angiogenesis": 1.2,
+      "mesenchymal": -0.2,
+      "proliferation": 2.3,
+      "mgmtRepair": 1.1,
+      "immuneInfiltration": 0.4
+    },
+    "keyGenes": ["EGFR", "CDK4", "MKI67", "TOP2A", "PTEN", "TERT"],
+    "audiences": ["clinicians", "radiologists", "researchers"]
+  },
+  {
+    "id": "infiltrating-flair",
+    "name": "Non-Enhancing Infiltrative FLAIR Penumbra",
+    "ivyGapEquivalent": "Infiltrating Tumor (IT)",
+    "mriSignature": "T2/FLAIR hyperintense peritumoral zone outside T1c margin with intermediate ADC gradient and mildly elevated rCBV (1.1-1.5x) distinguishing invasive glioma from pure vasogenic edema.",
+    "biopsyGuidance": "Candidate zone for FLAIR-guided supramarginal resection in non-eloquent cortex; avoid as sole diagnostic biopsy core because 15-35% tumor purity dilutes bulk methylation calls.",
+    "baseDoseGy": 46,
+    "radioresistanceFactor": 1.3,
+    "pathways": {
+      "hypoxia": -0.8,
+      "angiogenesis": -0.3,
+      "mesenchymal": 0.3,
+      "proliferation": 0.9,
+      "mgmtRepair": 1.3,
+      "immuneInfiltration": -0.4
+    },
+    "keyGenes": ["OLIG2", "SOX2", "PDGFRA", "PTPRZ1", "BCAN", "MGMT"],
+    "audiences": ["clinicians", "radiologists", "researchers", "community"]
+  },
+  {
+    "id": "leading-edge",
+    "name": "Peritumoral White-Matter Leading Edge",
+    "ivyGapEquivalent": "Leading Edge (LE)",
+    "mriSignature": "Outer T2/FLAIR border with subtle DTI fractional anisotropy drop along white-matter tracts (corpus callosum, SLF, internal capsule), intact BBB, and normal rCBV (~1.0x).",
+    "biopsyGuidance": "DO NOT biopsy (<5-10% migrating glioma cells amidst functional axons and cortex; high neurological morbidity risk with minimal molecular yield).",
+    "baseDoseGy": 46,
+    "radioresistanceFactor": 1.05,
+    "pathways": {
+      "hypoxia": -1.7,
+      "angiogenesis": -1.4,
+      "mesenchymal": -1.2,
+      "proliferation": -0.5,
+      "mgmtRepair": 0.4,
+      "immuneInfiltration": -1.1
+    },
+    "keyGenes": ["SNAP25", "SYT1", "MBP", "NLGN3", "GFAP", "SOX9"],
+    "audiences": ["clinicians", "radiologists", "researchers"]
+  }
+]

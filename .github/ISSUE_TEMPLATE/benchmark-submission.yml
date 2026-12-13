@@ -1,0 +1,75 @@
+name: Benchmark Leaderboard Submission
+description: Submit an externally validated GBM radiogenomics model to the Open Benchmark & Living Leaderboard
+title: "[Benchmark]: <Model Name> — <Task>"
+labels: ["benchmark-submission", "needs-validation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to the **GBM Radiogenomics Hub Open Benchmark**!
+        Tip: You can generate a pre-validated JSON payload directly in the Web Hub under **04. Benchmark Leaderboard -> + Generate Benchmark PR JSON**.
+
+  - type: input
+    id: model_name
+    attributes:
+      label: Model Name
+      description: Concise identifier for the model (e.g., SwinUNETR-MGMT-Fusion)
+      placeholder: SwinUNETR-MGMT-Fusion
+    validations:
+      required: true
+
+  - type: dropdown
+    id: task
+    attributes:
+      label: Radiogenomic Task
+      options:
+        - MGMT Methylation
+        - EGFR Amplification
+        - Survival Risk (C-index)
+        - Pseudoprogression vs True Progression
+        - Transcriptional Subtype
+    validations:
+      required: true
+
+  - type: input
+    id: cohorts
+    attributes:
+      label: Training Cohort -> External Test Cohort
+      description: Specify discovery/training collection(s) and independent external validation cohort(s)
+      placeholder: "Train: UPenn-GBM + UCSF-PDGM -> External Test: TCGA-GBM / CPTAC-GBM"
+    validations:
+      required: true
+
+  - type: input
+    id: metrics
+    attributes:
+      label: Internal CV Score, External Test Score & Calibration ECE
+      placeholder: "Internal AUROC: 0.812 | External AUROC: 0.764 | ECE: 0.058"
+    validations:
+      required: true
+
+  - type: input
+    id: code_and_paper
+    attributes:
+      label: Open-Source Code URL & Publication / Preprint DOI
+      placeholder: "https://github.com/org/repo | https://doi.org/10.1093/neuonc/..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: leakage_audit
+    attributes:
+      label: Methodological & Data-Leakage Verification (CLAIM / TRIPOD+AI)
+      options:
+        - label: Strict patient-level split independence (no slices or longitudinal scans of the same patient across splits)
+          required: true
+        - label: Intensity normalization, feature selection, and hyperparameter tuning fit strictly on training folds
+          required: true
+        - label: WHO CNS5 IDH-wildtype glioblastoma stratification explicitly reported
+
+  - type: textarea
+    id: benchmark_json
+    attributes:
+      label: Generated Benchmark JSON Entry
+      description: Paste the JSON entry generated from the Web Hub modal (optional if opening a PR directly)
+      render: json

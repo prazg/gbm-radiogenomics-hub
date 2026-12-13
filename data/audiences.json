@@ -1,0 +1,50 @@
+[
+  {
+    "id": "researchers",
+    "title": "Deep Learning & Computational Researchers",
+    "shortLabel": "DL Researchers",
+    "tagline": "Curate multi-institutional imaging-genomic cohorts, eliminate slice-level data leakage, and benchmark true out-of-distribution generalization.",
+    "primaryModules": ["cohorts", "benchmarks", "sandbox", "spatial", "observatory"],
+    "keyTakeaways": [
+      "Subject-level splits and external multi-scanner holdouts expose 0.25-0.39 AUROC inflation common in 2D slice-split MGMT classifiers.",
+      "Combining UPenn-GBM, UCSF-PDGM, TCGA-GBM, CPTAC-GBM, and Ivy-GAP unlocks >1,800 multiparametric MRI subjects with molecular labels.",
+      "Skull-stripping tolerances, intensity normalization (WhiteStripe vs z-score), and segmentation boundary jitter directly perturb radiomic ICC stability."
+    ]
+  },
+  {
+    "id": "clinicians",
+    "title": "Neuro-Oncologists, Neurosurgeons & Radiation Oncologists",
+    "shortLabel": "Clinicians",
+    "tagline": "Integrate multiparametric MRI habitats into stereotactic biopsy targeting, WHO CNS5 risk stratification, dose-painting RT, and RANO 2.0 surveillance.",
+    "primaryModules": ["pathway", "visual-hub", "spatial", "observatory"],
+    "keyTakeaways": [
+      "Stereotactic biopsy at the intersection of elevated rCBV (>2.0x) and minimum ADC maximizes viable tumor purity and reduces false-negative molecular assays.",
+      "Perinecrotic hypoxic rims harbor HIF1A/EPAS1 mesenchymal stem-like niches with elevated radioresistance, motivating biological RT boost trials (e.g., NRG-BN001).",
+      "In MGMT-methylated GBM within 12 weeks post-chemoradiation, new T1c enhancement with low rCBV favors pseudoprogression over true progression."
+    ]
+  },
+  {
+    "id": "radiologists",
+    "title": "Neuroradiologists & Quantitative Neuroimaging Specialists",
+    "shortLabel": "Radiologists",
+    "tagline": "Apply validated molecular MRI signs, perfusion/diffusion thresholds, and RANO 2.0 volumetric standards with transparent sensitivity-specificity caveats.",
+    "primaryModules": ["visual-hub", "pathway", "sandbox", "benchmarks", "observatory"],
+    "keyTakeaways": [
+      "The T2-FLAIR mismatch sign carries near-100% specificity (~35-50% sensitivity) for IDH-mutant, 1p/19q-non-codeleted astrocytoma when strictly applied.",
+      "DSC-MRI leakage-corrected rCBV (>1.75-2.0x) and ADC histogram 10th-percentile metrics separate neoangiogenic recurrence from treatment-related necrosis.",
+      "Structural MRI alone predicts MGMT promoter methylation poorly externally (AUROC ~0.58-0.62); tissue pyrosequencing or methylation array remains mandatory."
+    ]
+  },
+  {
+    "id": "community",
+    "title": "Patients, Caregivers & Open-Science Community",
+    "shortLabel": "Patients & Community",
+    "tagline": "Explore clear, evidence-graded explanations of how brain MRI scans and tumor genetics work together across every step of glioblastoma care.",
+    "primaryModules": ["pathway", "visual-hub", "observatory"],
+    "keyTakeaways": [
+      "Radiogenomics ('virtual biopsy') reveals tumor biology non-invasively on MRI, complementing—not replacing—surgical tissue testing.",
+      "Early post-radiation scan changes ('pseudoprogression') often reflect active treatment inflammation rather than true tumor regrowth, especially in MGMT-methylated tumors.",
+      "Open multi-center benchmarks ensure AI tools are rigorously tested across hospitals before influencing patient care."
+    ]
+  }
+]

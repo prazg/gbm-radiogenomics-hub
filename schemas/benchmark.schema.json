@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gbm-radiogenomics-hub.github.io/schemas/benchmark.schema.json",
+  "title": "GBM Radiogenomics Model Benchmark Leaderboard",
+  "description": "Schema for internal vs external benchmark entries across GBM radiogenomic tasks.",
+  "type": "array",
+  "minItems": 10,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "modelName",
+      "task",
+      "architecture",
+      "modalitiesUsed",
+      "trainCohort",
+      "externalTestCohort",
+      "internalScore",
+      "externalScore",
+      "metricName",
+      "calibrationEce",
+      "claimScore",
+      "leakageFree",
+      "openCodeUrl",
+      "year",
+      "reference",
+      "audiences"
+    ],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "modelName": { "type": "string", "minLength": 1 },
+      "task": {
+        "type": "string",
+        "enum": [
+          "MGMT Methylation",
+          "EGFR Amplification",
+          "Survival Risk (C-index)",
+          "Pseudoprogression vs True Progression",
+          "Transcriptional Subtype"
+        ]
+      },
+      "architecture": { "type": "string", "minLength": 1 },
+      "modalitiesUsed": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "trainCohort": { "type": "string", "minLength": 1 },
+      "externalTestCohort": { "type": "string", "minLength": 1 },
+      "internalScore": { "type": "number", "minimum": 0, "maximum": 1 },
+      "externalScore": { "type": "number", "minimum": 0, "maximum": 1 },
+      "metricName": { "type": "string", "minLength": 1 },
+      "calibrationEce": { "type": "number", "minimum": 0, "maximum": 1 },
+      "claimScore": { "type": "number", "minimum": 0, "maximum": 1 },
+      "leakageFree": { "type": "boolean" },
+      "openCodeUrl": {
+        "type": ["string", "null"]
+      },
+      "year": { "type": "integer", "minimum": 2000, "maximum": 2035 },
+      "reference": { "type": "string", "minLength": 1 },
+      "audiences": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": ["researchers", "clinicians", "radiologists", "community"]
+        }
+      }
+    }
+  }
+}

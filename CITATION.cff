@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "GBM Radiogenomics Hub: Interactive WHO CNS5 Neuroimaging Reference, Multi-Cohort Harmonizer, Benchmark Leaderboard, and Living Observatory"
+message: "If you use GBM Radiogenomics Hub, its harmonized cohort manifests, or benchmark evaluations in your research, please cite this software."
+type: software
+authors:
+  - name: "GBM Radiogenomics Hub Contributors"
+version: 1.0.0
+date-released: "2026-12-12"
+license: MIT
+keywords:
+  - glioblastoma
+  - radiogenomics
+  - neuroimaging
+  - NIfTI
+  - WHO CNS5
+  - MGMT
+  - multiparametric MRI
+  - reproducible benchmarks
+abstract: >-
+  Open-source zero-dependency browser and Node.js ES module platform uniting a
+  3-plane NIfTI-1 glioblastoma visual phenotype workstation, 6-stage clinical
+  pathway navigator, multi-cohort TCIA/GDC harmonizer, leakage-audited benchmark
+  leaderboard, spatial transcriptomic/dosiomic explorer, preprocessing/SHAP
+  stability sandbox, and automated weekly literature observatory.

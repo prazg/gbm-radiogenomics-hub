@@ -1,0 +1,134 @@
+[
+  {
+    "id": "stage-1",
+    "stageNumber": 1,
+    "title": "Pre-Operative Triage & Virtual Biopsy",
+    "subtitle": "Non-invasive molecular stratification before incision",
+    "audiences": ["radiologists", "clinicians", "researchers", "community"],
+    "clinicalQuestion": "Is this mass an IDH-wildtype glioblastoma, an IDH-mutant astrocytoma, or a non-glial mimic, and how does predicted molecular subtype shape surgical urgency and extent-of-resection goals?",
+    "imagingModalities": ["3D T1", "3D T1c", "T2", "T2-FLAIR", "DWI/ADC", "DSC-MRI", "3T 2-HG MRS"],
+    "omicsModalities": ["Virtual Biopsy Radiogenomic Signature", "Plasma/CSF cfDNA (Investigational)"],
+    "keyBiomarkers": ["IDH1/2", "1p/19q Codeletion", "2-HG (2.25 ppm)", "EGFR Amplification"],
+    "clinicalImpact": "Separates high-specificity IDH-mutant astrocytomas (T2-FLAIR mismatch / 2-HG+)—where aggressive non-enhancing FLAIR resection markedly extends survival—from ring-enhancing IDH-wildtype GBM or abscess/lymphoma mimics.",
+    "pitfalls": [
+      "Over-relying on structural MRI to predict MGMT methylation pre-operatively (external AUROC ~0.58-0.62 is insufficient to withhold temozolomide).",
+      "False-positive T2-FLAIR mismatch calls in microcystic meningioma, DNET, or necrotic cysts when strict whole-lesion homogeneity criteria are relaxed."
+    ],
+    "viewerPreset": {
+      "caseId": "astro-g4-idhmut-mismatch",
+      "sequence": "flair",
+      "showSeg": true,
+      "showIsodose": false
+    }
+  },
+  {
+    "id": "stage-2",
+    "stageNumber": 2,
+    "title": "Neurosurgical & Biopsy Planning",
+    "subtitle": "Habitat-guided stereotactic sampling to defeat intratumoral heterogeneity",
+    "audiences": ["clinicians", "radiologists", "researchers"],
+    "clinicalQuestion": "Which 3D intratumoral coordinates maximize viable diagnostic tumor purity and capture aggressive subclones while avoiding non-diagnostic necrotic core and eloquent tracts?",
+    "imagingModalities": ["3D T1c Neuronavigation", "DSC-rCBV Hotspot Map", "ADC Minimum Map", "DTI Tractography"],
+    "omicsModalities": ["Intraoperative Frozen Pathology", "Targeted NGS", "DNA Methylation Array"],
+    "keyBiomarkers": ["Tumor Purity (>70%)", "EGFR/EGFRvIII Regional Mosaicism", "MKI67 Proliferative Index"],
+    "clinicalImpact": "Targeting the rCBV-maximum / ADC-minimum enhancing rim prevents undergrading and prevents stromal/necrotic dilution that can corrupt bulk MGMT promoter methylation and copy-number assays.",
+    "pitfalls": [
+      "Sampling central T1c-hypointense necrosis yields degraded nucleic acids and non-diagnostic pathology in up to 15-20% of unguided biopsies.",
+      "Single-core biopsy in infiltrative FLAIR penumbra (<30% tumor cell fraction) can mask focal amplification or produce borderline MGMT methylation calls."
+    ],
+    "viewerPreset": {
+      "caseId": "gbm-idhwt-mgmt-meth",
+      "sequence": "rcbv",
+      "showSeg": true,
+      "showIsodose": false
+    }
+  },
+  {
+    "id": "stage-3",
+    "stageNumber": 3,
+    "title": "Post-Operative WHO CNS5 Integrated Prognostication",
+    "subtitle": "Fusing residual volumetric burden with molecular classification",
+    "audiences": ["clinicians", "radiologists", "researchers", "community"],
+    "clinicalQuestion": "How do 2021 WHO CNS5 molecular criteria integrate with 24–72h post-op residual contrast-enhancing and non-enhancing tumor volumes (RANO resect) to establish baseline prognosis and trial eligibility?",
+    "imagingModalities": ["Early Post-Op (<48-72h) T1 + T1c", "DWI/ADC (Ischemia Check)", "T2-FLAIR Residual Volume"],
+    "omicsModalities": ["IDH1/2 Sequencing", "MGMT Pyrosequencing / EPIC Array", "TERTp + Chr7/Chr10 + EGFR + CDKN2A/B"],
+    "keyBiomarkers": ["IDH1/2", "MGMT Promoter Methylation", "TERTp / EGFR / +7/-10", "CDKN2A/B Homozygous Deletion"],
+    "clinicalImpact": "Establishes definitive WHO CNS5 diagnosis (including molecular GBM in histologically lower-grade IDH-wt astrocytoma with +7/-10, EGFR amp, or TERTp) and RANO-resect residual volume class.",
+    "pitfalls": [
+      "Post-operative MRI obtained >72 hours after craniotomy introduces surgical margin granulation enhancement that mimics residual enhancing tumor.",
+      "Pericavitary post-surgical infarction restricts diffusion on early DWI and often enhances subacutely 1-3 weeks later—must be archived as baseline to prevent false progression calls."
+    ],
+    "viewerPreset": {
+      "caseId": "gbm-idhwt-mgmt-meth",
+      "sequence": "t1c",
+      "showSeg": true,
+      "showIsodose": false
+    }
+  },
+  {
+    "id": "stage-4",
+    "stageNumber": 4,
+    "title": "Adjuvant Systemic & Biological RT Personalization",
+    "subtitle": "Aligning isodose geometry and systemic therapy with habitat radioresistance",
+    "audiences": ["clinicians", "researchers", "radiologists"],
+    "clinicalQuestion": "How should MGMT status, hypoxic/hyperperfused habitat maps, and white-matter infiltration vectors inform concurrent chemoradiation (60 Gy / 46 Gy) and biological dose-painting trials?",
+    "imagingModalities": ["Planning CT + 3D T1c/FLAIR Fusion", "DICOM RT-DOSE Isodose Map", "DSC-rCBV / Hypoxia Habitat Map"],
+    "omicsModalities": ["MGMT Methylation", "Hypoxia / Mesenchymal Signature (HIF1A, CA9)", "DNA Damage Repair Profile"],
+    "keyBiomarkers": ["MGMT Methylation", "HIF1A / Hypoxia Score", "Radioresistance Factor (BED10)"],
+    "clinicalImpact": "Guides Stupp temozolomide-RT vs hypofractionated regimens in elderly/frail patients (40 Gy/15 fx) and identifies radioresistant hypercellular/hypoxic subvolumes for investigational boost (>66-75 Gy, NRG-BN001).",
+    "pitfalls": [
+      "Uniform geometric 2 cm CTV margins under-cover anisotropic corpus callosum / SVZ tract infiltration while over-irradiating normal cortex.",
+      "Escalating RT dose without perfusion/amino-acid PET habitat guidance increases radionecrosis risk without consistent overall survival gain."
+    ],
+    "viewerPreset": {
+      "caseId": "gbm-idhwt-mgmt-meth",
+      "sequence": "t1c",
+      "showSeg": true,
+      "showIsodose": true
+    }
+  },
+  {
+    "id": "stage-5",
+    "stageNumber": 5,
+    "title": "Surveillance: True Progression vs Pseudoprogression",
+    "subtitle": "Multiparametric RANO 2.0 adjudication after chemoradiation",
+    "audiences": ["radiologists", "clinicians", "researchers", "community"],
+    "clinicalQuestion": "Does worsening T1c enhancement within 3–6 months post-chemoradiation represent treatment-induced blood-brain barrier inflammation (pseudoprogression) or viable neoangiogenic recurrence?",
+    "imagingModalities": ["Post-RT Baseline MRI (RANO 2.0)", "DSC-MRI Leakage-Corrected rCBV", "DWI/ADC Histogram", "Longitudinal Volumetric Tracking"],
+    "omicsModalities": ["Baseline MGMT Methylation Context", "Liquid Biopsy CSF ctDNA (Emerging)"],
+    "keyBiomarkers": ["MGMT Methylation", "rCBV Ratio (<1.5x vs >2.0x)", "ADC 10th Percentile"],
+    "clinicalImpact": "Prevents premature abandonment of effective adjuvant temozolomide in MGMT-methylated responders and avoids enrolling pseudoprogression patients into salvage recurrence trials ( inflating trial response rates).",
+    "pitfalls": [
+      "Using pre-RT post-op MRI instead of the 4-week post-RT scan as RANO 2.0 reference baseline inflates false early progression calls.",
+      "Anti-angiogenic therapy (bevacizumab) rapidly normalizes BBB permeability ('pseudoresponse' on T1c) while non-enhancing diffusion-restricted FLAIR tumor continues to infiltrate."
+    ],
+    "viewerPreset": {
+      "caseId": "gbm-idhwt-mgmt-meth",
+      "sequence": "adc",
+      "showSeg": false,
+      "showIsodose": true
+    }
+  },
+  {
+    "id": "stage-6",
+    "stageNumber": 6,
+    "title": "Recurrence, Clonal Evolution & Salvage Therapy",
+    "subtitle": "Tracking longitudinal mesenchymal shift, TMZ hypermutation, and salvage options",
+    "audiences": ["clinicians", "researchers", "radiologists", "community"],
+    "clinicalQuestion": "Has recurrent tumor undergone clonal selection, TMZ-induced mismatch-repair hypermutation, or mesenchymal phenotypic drift compared with primary diagnosis, warranting repeat biopsy before targeted salvage?",
+    "imagingModalities": ["Longitudinal Volumetric T1c + FLAIR", "DSC-rCBV + ADC Habitat Shift", "Distant/Subependymal Dissemination Survey"],
+    "omicsModalities": ["Paired Recurrence WES/RNA-seq (GLASS Paradigm)", "MMR Mutation Panel (MSH6, MSH2)", "Targetable Fusion/Amplification Re-Assay"],
+    "keyBiomarkers": ["MMR Hypermutation (MSH6)", "EGFRvIII Loss/Gain", "Mesenchymal Shift (CD44/NF1)", "CDKN2A/B Acquisition"],
+    "clinicalImpact": "Identifies patients who lose primary targets (e.g., ~50% of EGFRvIII+ GBMs lose EGFRvIII at recurrence) or acquire TMZ-induced hypermutation/IDH-mutant CDKN2A/B deletion, guiding repeat surgery, re-irradiation, or trial enrollment.",
+    "pitfalls": [
+      "Assuming primary resection molecular targets (such as EGFRvIII or PDGFRA amplification) remain clonally dominant at recurrence without re-biopsy.",
+      "Confounding radiation necrosis inside the 60 Gy high-dose volume with viable recurrence when perfusion/diffusion overlays are omitted from RT-dose co-registration."
+    ],
+    "viewerPreset": {
+      "caseId": "gbm-idhwt-mesenchymal-svz",
+      "sequence": "flair",
+      "showSeg": true,
+      "showIsodose": false
+    }
+  }
+]

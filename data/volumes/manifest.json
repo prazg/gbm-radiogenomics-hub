@@ -1,0 +1,178 @@
+[
+  {
+    "id": "gbm-idhwt-mgmt-meth",
+    "title": "Right Temporoparietal GBM (IDH-wildtype, MGMT-Methylated, EGFR-Amplified)",
+    "whoDiagnosis": "Glioblastoma, IDH-wildtype, CNS WHO Grade 4",
+    "audiences": [
+      "radiologists",
+      "clinicians",
+      "researchers"
+    ],
+    "biomarkers": {
+      "IDH1_2": "Wildtype",
+      "MGMT": "Methylated",
+      "EGFR": "Amplified (+chr7/-chr10)",
+      "TERT": "Mutant (C228T)",
+      "CDKN2A_B": "Intact"
+    },
+    "dims": [
+      48,
+      56,
+      40
+    ],
+    "defaultCoords": {
+      "x": 31,
+      "y": 26,
+      "z": 22
+    },
+    "biopsyTargets": [
+      {
+        "id": "bx-1",
+        "label": "Hyperperfused Enhancing Rim (Target)",
+        "x": 34,
+        "y": 26,
+        "z": 22,
+        "zoneId": "enhancing-rim"
+      },
+      {
+        "id": "bx-2",
+        "label": "Central Necrotic Core (Avoid)",
+        "x": 30,
+        "y": 26,
+        "z": 22,
+        "zoneId": "necrotic-core"
+      }
+    ],
+    "sequences": {
+      "t1c": "./data/volumes/gbm-idhwt-mgmt-meth/t1c.nii.gz",
+      "flair": "./data/volumes/gbm-idhwt-mgmt-meth/flair.nii.gz",
+      "t2": "./data/volumes/gbm-idhwt-mgmt-meth/t2.nii.gz",
+      "rcbv": "./data/volumes/gbm-idhwt-mgmt-meth/rcbv.nii.gz",
+      "adc": "./data/volumes/gbm-idhwt-mgmt-meth/adc.nii.gz",
+      "seg": "./data/volumes/gbm-idhwt-mgmt-meth/seg.nii.gz",
+      "rtdose": "./data/volumes/gbm-idhwt-mgmt-meth/rtdose.nii.gz"
+    },
+    "clinicalPearl": "Thick irregular ring enhancement with elevated rCBV hotspot; MGMT methylation increases both temozolomide response and early pseudoprogression likelihood."
+  },
+  {
+    "id": "gbm-idhwt-mesenchymal-svz",
+    "title": "Left Periventricular SVZ-Contacting GBM (IDH-wildtype, MGMT-Unmethylated, Mesenchymal)",
+    "whoDiagnosis": "Glioblastoma, IDH-wildtype, CNS WHO Grade 4",
+    "audiences": [
+      "radiologists",
+      "clinicians",
+      "researchers"
+    ],
+    "biomarkers": {
+      "IDH1_2": "Wildtype",
+      "MGMT": "Unmethylated",
+      "EGFR": "Wildtype",
+      "TERT": "Mutant (C250T)",
+      "CDKN2A_B": "Homozygous Deletion"
+    },
+    "dims": [
+      48,
+      56,
+      40
+    ],
+    "defaultCoords": {
+      "x": 16,
+      "y": 29,
+      "z": 21
+    },
+    "biopsyTargets": [
+      {
+        "id": "bx-1",
+        "label": "SVZ-Adjacent Hyperperfused Rim (Target)",
+        "x": 20,
+        "y": 29,
+        "z": 21,
+        "zoneId": "enhancing-rim"
+      },
+      {
+        "id": "bx-2",
+        "label": "Hypoxic Necrotic Core (Avoid)",
+        "x": 16,
+        "y": 29,
+        "z": 21,
+        "zoneId": "necrotic-core"
+      },
+      {
+        "id": "bx-3",
+        "label": "Infiltrative Periventricular Edema",
+        "x": 16,
+        "y": 36,
+        "z": 21,
+        "zoneId": "infiltrating-flair"
+      }
+    ],
+    "sequences": {
+      "t1c": "./data/volumes/gbm-idhwt-mesenchymal-svz/t1c.nii.gz",
+      "flair": "./data/volumes/gbm-idhwt-mesenchymal-svz/flair.nii.gz",
+      "t2": "./data/volumes/gbm-idhwt-mesenchymal-svz/t2.nii.gz",
+      "rcbv": "./data/volumes/gbm-idhwt-mesenchymal-svz/rcbv.nii.gz",
+      "adc": "./data/volumes/gbm-idhwt-mesenchymal-svz/adc.nii.gz",
+      "seg": "./data/volumes/gbm-idhwt-mesenchymal-svz/seg.nii.gz",
+      "rtdose": "./data/volumes/gbm-idhwt-mesenchymal-svz/rtdose.nii.gz"
+    },
+    "clinicalPearl": "Subventricular zone (SVZ) ependymal contact and extensive central necrosis correlate with mesenchymal transcriptional state, unmethylated MGMT resistance, and higher distant recurrence risk."
+  },
+  {
+    "id": "astro-g4-idhmut-mismatch",
+    "title": "Left Frontal Astrocytoma (IDH1-R132H Mutant, T2-FLAIR Mismatch, CDKN2A/B Deleted)",
+    "whoDiagnosis": "Astrocytoma, IDH-mutant, CNS WHO Grade 4",
+    "audiences": [
+      "radiologists",
+      "clinicians",
+      "researchers",
+      "community"
+    ],
+    "biomarkers": {
+      "IDH1_2": "IDH1 R132H Mutant",
+      "MGMT": "Methylated",
+      "EGFR": "Not Amplified",
+      "TERT": "Wildtype",
+      "CDKN2A_B": "Homozygous Deletion",
+      "ATRX": "Lost (Mutant)",
+      "TP53": "Mutant"
+    },
+    "dims": [
+      48,
+      56,
+      40
+    ],
+    "defaultCoords": {
+      "x": 16,
+      "y": 35,
+      "z": 23
+    },
+    "biopsyTargets": [
+      {
+        "id": "bx-1",
+        "label": "Focal Grade-4 Enhancing Rim (Target)",
+        "x": 20,
+        "y": 35,
+        "z": 23,
+        "zoneId": "enhancing-rim"
+      },
+      {
+        "id": "bx-2",
+        "label": "T2-FLAIR Mismatch Core",
+        "x": 16,
+        "y": 35,
+        "z": 23,
+        "zoneId": "cellular-tumor"
+      }
+    ],
+    "sequences": {
+      "t1c": "./data/volumes/astro-g4-idhmut-mismatch/t1c.nii.gz",
+      "flair": "./data/volumes/astro-g4-idhmut-mismatch/flair.nii.gz",
+      "t2": "./data/volumes/astro-g4-idhmut-mismatch/t2.nii.gz",
+      "rcbv": "./data/volumes/astro-g4-idhmut-mismatch/rcbv.nii.gz",
+      "adc": "./data/volumes/astro-g4-idhmut-mismatch/adc.nii.gz",
+      "seg": "./data/volumes/astro-g4-idhmut-mismatch/seg.nii.gz",
+      "rtdose": "./data/volumes/astro-g4-idhmut-mismatch/rtdose.nii.gz"
+    },
+    "clinicalPearl": "Homogeneous T2 hyperintensity with central FLAIR suppression surrounded by a hyperintense FLAIR rim (T2-FLAIR mismatch) is highly specific for IDH-mutant 1p/19q-intact astrocytoma; CDKN2A/B homozygous deletion confers CNS WHO Grade 4 status."
+  }
+]

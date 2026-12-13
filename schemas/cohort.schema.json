@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gbm-radiogenomics-hub.github.io/schemas/cohort.schema.json",
+  "title": "GBM Radiogenomics Public Cohorts",
+  "description": "Schema for public multi-modal glioblastoma imaging and multi-omics cohorts.",
+  "type": "array",
+  "minItems": 7,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "repository",
+      "collectionId",
+      "subjects",
+      "longitudinal",
+      "mriModalities",
+      "omicsModalities",
+      "hasRtDose",
+      "hasWsi",
+      "accessType",
+      "url",
+      "highlights",
+      "audiences"
+    ],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "repository": { "type": "string", "minLength": 1 },
+      "collectionId": { "type": "string", "minLength": 1 },
+      "subjects": { "type": "integer", "minimum": 1 },
+      "longitudinal": { "type": "boolean" },
+      "mriModalities": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "omicsModalities": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "hasRtDose": { "type": "boolean" },
+      "hasWsi": { "type": "boolean" },
+      "accessType": { "type": "string", "minLength": 1 },
+      "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+      "highlights": { "type": "string", "minLength": 1 },
+      "audiences": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": ["researchers", "clinicians", "radiologists", "community"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gbm-radiogenomics-hub",
+  "version": "1.0.0",
+  "description": "Standalone open-source Glioblastoma Radiogenomics Interactive Visual Reference Hub, Multi-Cohort Harmonizer, Benchmark Leaderboard, Spatial Heterogeneity Explorer, Explainability Sandbox, and Living Observatory deployed on GitHub Pages.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "generate-volumes": "node scripts/generate-exemplar-volumes.mjs",
+    "validate": "node scripts/validate-repo.mjs",
+    "update-observatory": "node scripts/update-observatory.mjs --dry-run",
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
