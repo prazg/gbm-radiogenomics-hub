@@ -94,7 +94,7 @@ gbm-radiogenomics-hub/
 │       ├── styles.css               # Dark-slate PACS neuroimaging theme (zero external CDNs)
 │       └── app.mjs                  # Interactive 3-plane canvas & analytics controller
 └── tests/                           # Node.js built-in test suites (node --test)
----text
+```
 
 ---
 
