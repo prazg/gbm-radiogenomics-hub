@@ -3,7 +3,7 @@ title: "GBM Radiogenomics Hub: Interactive WHO CNS5 Neuroimaging Reference, Mult
 message: "If you use GBM Radiogenomics Hub, its harmonized cohort manifests, or benchmark evaluations in your research, please cite this software."
 type: software
 authors:
-  - name: "GBM Radiogenomics Hub Contributors"
+  - name: "Prajwal Ghimire"
 version: 1.0.0
 date-released: "2026-12-13"
 license: MIT
