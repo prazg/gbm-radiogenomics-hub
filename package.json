@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Standalone open-source Glioblastoma Radiogenomics Interactive Visual Reference Hub, Multi-Cohort Harmonizer, Benchmark Leaderboard, Spatial Heterogeneity Explorer, Explainability Sandbox, and Living Observatory deployed on GitHub Pages.",
   "type": "module",
+  "author": "Dr Prajwal Ghimire <prajwal.ghimire@crick.ac.uk> (https://prazg.github.io/)",
   "license": "MIT",
   "homepage": "https://prazg.github.io/gbm-radiogenomics-hub/",
   "repository": {

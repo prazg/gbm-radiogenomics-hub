@@ -202,6 +202,18 @@ test('GitHub Actions workflows, issue/PR templates, and multi-audience documenta
   assert.match(readme, /Neuroradiologist/i, 'README.md must categorize guidance for Neuroradiologists');
   assert.match(readme, /Community/i, 'README.md must categorize guidance for Community contributors');
   assert.match(readme, /GitHub Pages/i, 'README.md must document GitHub Pages deployment steps');
+  assert.match(readme, /Dr Prajwal Ghimire/, 'README.md must credit Dr Prajwal Ghimire');
+  assert.match(readme, /https:\/\/prazg\.github\.io\//, 'README.md must link to prazg.github.io central observatory');
+
+  const license = fs.readFileSync(path.join(REPO_ROOT, 'LICENSE'), 'utf8');
+  assert.match(license, /Copyright \(c\) 2026 Dr Prajwal Ghimire/, 'LICENSE must carry Copyright (c) 2026 Dr Prajwal Ghimire');
+
+  const citation = fs.readFileSync(path.join(REPO_ROOT, 'CITATION.cff'), 'utf8');
+  assert.match(citation, /Ghimire/, 'CITATION.cff must credit Dr Prajwal Ghimire');
+
+  const html = fs.readFileSync(path.join(REPO_ROOT, 'src', 'web', 'index.html'), 'utf8');
+  assert.match(html, /Dr Prajwal Ghimire/, 'index.html must credit Dr Prajwal Ghimire');
+  assert.match(html, /https:\/\/prazg\.github\.io\//, 'index.html must link back to prazg.github.io');
 });
 
 test('radiological PACS viewport orientation maps RAS (+x=Right, +y=Anterior, +z=Superior) to R/L, A/P, S/I labels with exact inverse click mapping', async () => {

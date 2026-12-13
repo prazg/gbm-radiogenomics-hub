@@ -1,10 +1,13 @@
 # GBM Radiogenomics Hub
 
-**Live Interactive Workstation:** https://prazg.github.io/gbm-radiogenomics-hub/ • **Repository:** https://github.com/prazg/gbm-radiogenomics-hub
+**Live Interactive Workstation:** [https://prazg.github.io/gbm-radiogenomics-hub/](https://prazg.github.io/gbm-radiogenomics-hub/) • **Repository:** [https://github.com/prazg/gbm-radiogenomics-hub](https://github.com/prazg/gbm-radiogenomics-hub)  
+**Central Open-Science & Clinical AI Observatory:** [https://prazg.github.io/](https://prazg.github.io/)  
+**Author:** **Dr Prajwal Ghimire** (`@prazg`) — *Neurosurgeon-Scientist · Cancer AI & Radiogenomics Researcher*  
+**Affiliations:** Postdoctoral Researcher @ The Francis Crick Institute · PhD in AI / Cancer Imaging / Radiogenomics @ King's College London (KCL-BMEIS) · Neurosurgery @ King's College Hospital, London · Scientist @ NAAMII Nepal
 
 **Standalone WHO CNS5 Multi-Omic & 3D Neuroimaging Interactive Reference Workstation, Multi-Cohort Harmonizer, Open Benchmark Leaderboard, Spatial Heterogeneity/Dosiomics Explorer, Explainability Sandbox, and Living Observatory.**
 
-Built with **100% pure standard ES Modules (`.mjs`)** and **zero runtime npm or external CDN dependencies** so the entire workstation runs offline, inside air-gapped hospital/research networks, and seamlessly on **GitHub Pages** (`https://<username>.github.io/<repo-name>/`).
+Built with **100% pure standard ES Modules (`.mjs`)** and **zero runtime npm or external CDN dependencies** so the entire workstation runs offline, inside air-gapped hospital/research networks, and seamlessly on **GitHub Pages** (`https://prazg.github.io/gbm-radiogenomics-hub/`).
 
 ---
 
@@ -107,10 +110,21 @@ The application uses strictly relative asset, module, and data URLs (`./styles.c
 
 ---
 
-## Clinical & Research Disclaimer
+## Related Neuro-Oncology & Radiogenomics Ecosystem (`prazg.github.io`)
 
-GBM Radiogenomics Hub is an open-source scientific, educational, and methodological benchmarking resource. It is **not** a certified or cleared clinical diagnostic medical device and must not be used for direct patient diagnosis or treatment decisions without qualified neuro-oncology, neuroradiology, and neuropathology review.
+Part of Dr Prajwal Ghimire's [Central Open-Science & Clinical AI Observatory](https://prazg.github.io/):
+- **[DECIPHER-GBM](https://github.com/prazg/DECIPHER-GBM):** Hybrid deep learning radiogenomic framework learning glioblastoma immune phenotypes from whole-brain MRI.
+- **[PRECISE_GBM](https://github.com/prazg/PRECISE_GBM):** Multimodal predictive radiomics integrating MRI radiomics, genomics, and immune signatures in IDH-wildtype glioblastoma.
+- **[PRECISE-GAN](https://github.com/prazg/PRECISE-GAN):** Synthetic FLAIR brain MRI generation pipeline using GANs.
+- **[Deep-Features-Nifti-Network-DEN](https://github.com/prazg/Deep-Features-Nifti-Network-DEN):** 3D volumetric CNN feature extraction from segmented NIfTI glioblastoma MRI scans.
+- **[OpenNeuroOnc](https://prazg.github.io/open-neuroonc/)** · **[NeuroScope-RANO](https://prazg.github.io/neuroscope-rano/)** · **[CNS5-Audit](https://prazg.github.io/cns5-audit/)** · **[OpenNeuroAtlas](https://prazg.github.io/openneuroatlas/)** · **[Brain Trials Finder](https://prazg.github.io/brain_trials_finder/)**
+
+---
+
+## Clinical & Research Disclaimer (Non-SaMD)
+
+GBM Radiogenomics Hub is an open-source scientific, educational, and methodological benchmarking resource (Non-SaMD). It is **not** a certified or cleared clinical diagnostic medical device and must not be used for direct patient diagnosis or treatment decisions without qualified neuro-oncology, neuroradiology, and neuropathology review.
 
 ## License
 
-Released under the [MIT License](./LICENSE). See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CITATION.cff](./CITATION.cff).
+Released under the [MIT License](./LICENSE) © 2026 Dr Prajwal Ghimire. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CITATION.cff](./CITATION.cff).
